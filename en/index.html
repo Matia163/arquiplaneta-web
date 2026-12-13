@@ -285,7 +285,8 @@
       var d = document.documentElement; d.classList.add("js");
       /* Home en español (/) y en inglés (/en/): con ?lang=xx, o en / con inglés elegido antes, se pasa a la otra
          versión conservando los demás parámetros y el #ancla. Los robots no guardan elección: ven cada página tal cual. */
-      try {
+      /* Abierta como archivo (file:///), "/" es la raíz del disco: no se redirige y el idioma cambia en la misma página. */
+      if (location.protocol !== "file:") try {
         var page = d.getAttribute("data-page-lang"), q = new URLSearchParams(location.search);
         var asked = q.get("lang");
         if (asked === "en" || asked === "es") localStorage.setItem("arq-lang", asked); /* elección explícita: se recuerda */
@@ -298,7 +299,7 @@
     })();
   </script>
   <script src="/js/i18n-strings.js?v=20261213d" defer=""></script>
-  <script src="/js/i18n.js?v=20261213d" defer=""></script>
+  <script src="/js/i18n.js?v=20261213e" defer=""></script>
   <script src="/js/main.js?v=20261213c" defer=""></script>
   
   <script src="/js/vendor/gsap.min.js?v=3.13.0" defer=""></script>

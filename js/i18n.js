@@ -19,7 +19,8 @@
 
   /* Cada home tiene su idioma fijo: / es español y /en/ es inglés (<html data-page-lang>).
      El script del <head> redirige a la otra versión si llega ?lang=… o hay una elección guardada. */
-  var PAGE_LANG = document.documentElement.getAttribute("data-page-lang");
+  /* Abierta como archivo local (file:///) no hay URLs /en/: se traduce en la misma página, sin idioma fijo. */
+  var PAGE_LANG = location.protocol === "file:" ? null : document.documentElement.getAttribute("data-page-lang");
 
   function initialLang() {
     if (PAGE_LANG && SUPPORTED.indexOf(PAGE_LANG) > -1) return PAGE_LANG;
@@ -73,7 +74,7 @@
     if (SUPPORTED.indexOf(lang) === -1) return;
     store(lang);
     /* Si existe la versión de esta página en el otro idioma (<link rel="alternate" hreflang>), se navega a ella. */
-    var alt = lang !== PAGE_LANG && document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    var alt = PAGE_LANG && lang !== PAGE_LANG && document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     if (alt) {
       var u = new URL(alt.href, location.href), q = new URLSearchParams(location.search);
       q.delete("lang"); u.search = q.toString(); u.hash = location.hash;
