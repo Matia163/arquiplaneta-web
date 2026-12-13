@@ -16,7 +16,10 @@ ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--c-gold); color: var(--c-navy); }
 :focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
-section[id], article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
+/* Las secciones quedan pegadas al header (1 px por debajo, para que el redondeo no deje ver la sección anterior);
+   su propio padding da el aire. Los bloques internos (servicios, proyectos, formulario) conservan 8 px extra. */
+section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
+article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--c-gold); color: var(--c-navy);

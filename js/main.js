@@ -8,10 +8,23 @@
   var toggle = document.querySelector(".menu-toggle");
   if (header) {
     var lastY = window.scrollY;
+    /* Al saltar a una sección (link #ancla) el header no se oculta: la sección queda justo debajo de él
+       (scroll-margin-top en CSS). Si se ocultara, se vería una franja de la sección anterior arriba. */
+    /* Se mantiene hasta que el scroll suave se detiene (150 ms sin eventos; tope de 4 s). */
+    var holding = false, holdTimer = null, holdMax = null;
+    var release = function () { holding = false; clearTimeout(holdTimer); clearTimeout(holdMax); };
+    var hold = function () {
+      holding = true; header.classList.remove("is-hidden");
+      clearTimeout(holdTimer); holdTimer = setTimeout(release, 400); /* por si el destino ya está en pantalla y no hay scroll */
+      clearTimeout(holdMax); holdMax = setTimeout(release, 4000);
+    };
+    document.addEventListener("click", function (e) { if (e.target.closest('a[href^="#"]')) hold(); });
+    window.addEventListener("hashchange", hold);
     var onScroll = function () {
       var y = window.scrollY;
       header.classList.toggle("is-solid", y > 40);
       var menuOpen = toggle && toggle.getAttribute("aria-expanded") === "true";
+      if (holding) { lastY = y; clearTimeout(holdTimer); holdTimer = setTimeout(release, 150); return; }
       header.classList.toggle("is-hidden", !menuOpen && y > 500 && y > lastY + 4);
       if (y < lastY - 4) header.classList.remove("is-hidden");
       lastY = y;

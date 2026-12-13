@@ -19,12 +19,11 @@
   var mm = gsap.matchMedia();
   var splits = [];
   var textCtx = null;
-  /* Los títulos se dividen en líneas cuando cargan las fuentes; si tardan más de 1,2 s se sigue igual
-     para no dejar los títulos ocultos (en CSS están en opacity 0 hasta dividirse). */
-  var fontsReady = Promise.race([
-    document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-    new Promise(function (r) { setTimeout(r, 1200); })
-  ]);
+  /* Los títulos se dividen en líneas cuando cargan las fuentes (con otra fuente los cortes de línea
+     quedarían mal). Si tardan más de 1,2 s, fontsReady resuelve false: los títulos se muestran sin la
+     animación por líneas, en vez de quedar ocultos (en CSS están en opacity 0 hasta dividirse). */
+  var fontsLoaded = document.fonts && document.fonts.ready ? document.fonts.ready.then(function () { return true; }) : Promise.resolve(true);
+  var fontsReady = Promise.race([fontsLoaded, new Promise(function (r) { setTimeout(function () { r(false); }, 1200); })]);
 
   function $$(sel, ctx) { return gsap.utils.toArray(sel, ctx); }
 
@@ -232,7 +231,10 @@
     };
     document.addEventListener("menuopen", onMenu);
 
-    fontsReady.then(function () { if (root.classList.contains("js-anim")) buildText(); });
+    fontsReady.then(function (ok) {
+      if (!root.classList.contains("js-anim")) return;
+      if (ok) buildText(); else root.classList.remove("split-ok"); /* fuentes lentas: títulos visibles sin dividir */
+    });
 
     return function () { root.classList.remove("js-anim", "split-ok"); document.removeEventListener("menuopen", onMenu); killSplits(); };
   });
@@ -241,12 +243,12 @@
   document.addEventListener("langwillchange", killSplits);
   document.addEventListener("langchange", function () {
     if (!root.classList.contains("js-anim")) return;
-    buildText(true);
+    if (root.classList.contains("split-ok")) buildText(true); /* sin split-ok (fuentes lentas) los títulos no se dividen */
     ScrollTrigger.refresh();
   });
 
   /* Recalcular posiciones cuando cambia la altura de la página (fuentes, imágenes, acordeones). */
-  fontsReady.then(function () { ScrollTrigger.refresh(); });
+  fontsLoaded.then(function () { ScrollTrigger.refresh(); });
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
   var list = document.querySelector(".services__list");
   if (list) list.addEventListener("transitionend", function (e) {
