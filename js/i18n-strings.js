@@ -460,7 +460,19 @@ window.I18N_STRINGS = {
     "ft.nav": "Navegación",
     "ft.contact": "Contacto",
     "ft.rights": "Todos los derechos reservados.",
-    "ft.top": "Volver arriba"
+    "ft.top": "Volver arriba",
+    "ft.l.docs": "Documentación ejecutiva",
+    "ft.l.model": "Modelado BIM",
+    "ft.l.coord": "Coordinación BIM",
+    "ft.l.hours": "Banco de horas (detalle)",
+    "ft.l.g1": "Guía: coordinación BIM",
+    "ft.l.g2": "Guía: documentación ejecutiva",
+    "ft.h.docs": "documentacion-ejecutiva.html",
+    "ft.h.model": "modelado-bim.html",
+    "ft.h.coord": "coordinacion-bim.html",
+    "ft.h.hours": "banco-de-horas.html",
+    "ft.h.g1": "que-es-la-coordinacion-bim.html",
+    "ft.h.g2": "que-incluye-la-documentacion-ejecutiva.html"
   },
   "en": {
     "meta.title": "External BIM & MEP Technical Team | Arquiplaneta",
@@ -921,6 +933,18 @@ window.I18N_STRINGS = {
     "ft.nav": "Navigation",
     "ft.contact": "Contact",
     "ft.rights": "All rights reserved.",
-    "ft.top": "Back to top"
+    "ft.top": "Back to top",
+    "ft.l.docs": "Construction documents",
+    "ft.l.model": "BIM modeling",
+    "ft.l.coord": "BIM coordination",
+    "ft.l.hours": "Hour bank (details)",
+    "ft.l.g1": "Guide: BIM coordination",
+    "ft.l.g2": "Guide: construction documents",
+    "ft.h.docs": "en/construction-documents.html",
+    "ft.h.model": "en/bim-modeling.html",
+    "ft.h.coord": "en/bim-coordination.html",
+    "ft.h.hours": "en/hour-bank.html",
+    "ft.h.g1": "en/what-is-bim-coordination.html",
+    "ft.h.g2": "en/what-construction-documents-include.html"
   }
 };

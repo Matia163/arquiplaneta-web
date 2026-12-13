@@ -33,3 +33,8 @@
 .ar-body ol.sp-list li{counter-increment:s;padding-left:1.8em}
 .ar-body ol.sp-list li::before{content:counter(s);background:none;width:auto;height:auto;top:0;color:var(--c-gold);font-weight:600;border-radius:0}
 .ar-meta{margin-top:18px;font-size:.88rem;opacity:.8}
+
+/* Selector de idioma (ES ↔ EN) */
+.sp-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sp-lang{color:var(--c-cream-soft);font-size:.85rem;letter-spacing:.04em;border:1px solid var(--c-line-dark);padding:6px 12px}
+.sp-lang:hover,.sp-lang:focus-visible{color:var(--c-navy);background:var(--c-gold);border-color:var(--c-gold)}

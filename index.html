@@ -267,7 +267,7 @@
       if (l === "en") { d.lang = "en"; d.classList.add("i18n-wait"); setTimeout(function () { d.classList.remove("i18n-wait"); }, 1500); }
     })();
   </script>
-  <script src="js/i18n-strings.js?v=20261213" defer></script>
+  <script src="js/i18n-strings.js?v=20261213b" defer></script>
   <script src="js/i18n.js?v=20261213" defer></script>
   <script src="js/main.js?v=20261213" defer></script>
   <!-- GSAP 3.13.0 alojado en el propio sitio (antes jsDelivr): sin dependencia de terceros ni conexión extra -->
@@ -1212,12 +1212,13 @@
           <li><a href="#banco-de-horas" data-i18n="nav.hours">Banco de horas</a></li>
           <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
           <li><a href="#faq" data-i18n="faq.eyebrow">Preguntas frecuentes</a></li>
-          <li><a href="documentacion-ejecutiva.html" lang="es">Documentación ejecutiva</a></li>
-          <li><a href="modelado-bim.html" lang="es">Modelado BIM</a></li>
-          <li><a href="coordinacion-bim.html" lang="es">Coordinación BIM</a></li>
-          <li><a href="banco-de-horas.html" lang="es">Banco de horas (detalle)</a></li>
-          <li><a href="que-es-la-coordinacion-bim.html" lang="es">Guía: coordinación BIM</a></li>
-          <li><a href="que-incluye-la-documentacion-ejecutiva.html" lang="es">Guía: documentación ejecutiva</a></li>
+          <!-- texto y destino cambian con el idioma: páginas en español o en /en/ -->
+          <li><a href="documentacion-ejecutiva.html" data-i18n="ft.l.docs" data-i18n-attr="href:ft.h.docs">Documentación ejecutiva</a></li>
+          <li><a href="modelado-bim.html" data-i18n="ft.l.model" data-i18n-attr="href:ft.h.model">Modelado BIM</a></li>
+          <li><a href="coordinacion-bim.html" data-i18n="ft.l.coord" data-i18n-attr="href:ft.h.coord">Coordinación BIM</a></li>
+          <li><a href="banco-de-horas.html" data-i18n="ft.l.hours" data-i18n-attr="href:ft.h.hours">Banco de horas (detalle)</a></li>
+          <li><a href="que-es-la-coordinacion-bim.html" data-i18n="ft.l.g1" data-i18n-attr="href:ft.h.g1">Guía: coordinación BIM</a></li>
+          <li><a href="que-incluye-la-documentacion-ejecutiva.html" data-i18n="ft.l.g2" data-i18n-attr="href:ft.h.g2">Guía: documentación ejecutiva</a></li>
         </ul>
       </nav>
       <div>
