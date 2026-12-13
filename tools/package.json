@@ -1,0 +1,11 @@
+{
+  "name": "arquiplaneta-tools",
+  "private": true,
+  "description": "Herramientas internas: genera /en/index.html a partir de index.html y js/i18n-strings.js",
+  "scripts": {
+    "build-en": "node build-en-home.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

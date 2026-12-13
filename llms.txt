@@ -1,0 +1,40 @@
+# Arquiplaneta
+
+> Arquiplaneta es un equipo técnico externo para arquitectura, ingeniería y construcción, con base en Buenos Aires (Argentina) y trabajo 100 % remoto en español e inglés. Produce documentación ejecutiva de arquitectura, modelado BIM (Revit) y coordinación BIM interdisciplinaria (Navisworks, Autodesk Construction Cloud) de arquitectura, estructuras e instalaciones MEP, para desarrolladoras inmobiliarias, constructoras, ingenierías y estudios de arquitectura. Se contrata como proyecto de alcance definido o como banco de horas mensual o semanal.
+
+Datos clave:
+
+- Servicios: estudios preliminares y anteproyecto; documentación ejecutiva; estructuras e instalaciones MEP (sanitarias, pluviales, eléctricas, climatización, incendio); modelado BIM y coordinación interdisciplinaria (detección de interferencias, modelo federado, seguimiento de observaciones); cómputos y documentación de apoyo; soporte técnico documental durante obra; planos y modelos conforme a obra.
+- Modalidades: proyecto de alcance definido (entregables, plazos y presupuesto acordados al inicio) o banco de horas (referencia: 80 horas mensuales o 40 semanales, ajustables por acuerdo). El precio se define en cada propuesta según alcance, horas, período y disciplinas.
+- Software: Revit, AutoCAD, Navisworks, Autodesk Construction Cloud. Se adapta a los estándares y plantillas BIM del cliente.
+- Límites: Arquiplaneta modela, documenta y coordina. No calcula ni firma estructuras ni instalaciones: el cálculo, el proyecto profesional, las aprobaciones y la firma quedan a cargo de los profesionales matriculados del cliente. No realiza relevamientos en obra.
+- Mercados: Argentina, Uruguay, Chile, España, Estados Unidos, Canadá y Reino Unido.
+- Fundadora y directora: Florencia Chamorro, BIM Manager.
+- Contacto: florenciachamorro@arquiplaneta.com · WhatsApp +54 9 11 5410-2803 · https://arquiplaneta.com/#contacto
+
+## Servicios
+
+- [Documentación ejecutiva de arquitectura](https://arquiplaneta.com/documentacion-ejecutiva.html): planos de replanteo, albañilería, detalles, planillas de carpinterías y locales, entregados por hitos.
+- [Modelado BIM](https://arquiplaneta.com/modelado-bim.html): modelos en Revit de arquitectura, estructura e instalaciones MEP, con documentación desde el modelo.
+- [Coordinación BIM](https://arquiplaneta.com/coordinacion-bim.html): modelo federado, detección de interferencias y seguimiento de observaciones.
+- [Banco de horas técnico](https://arquiplaneta.com/banco-de-horas.html): capacidad técnica reservada por mes o semana, asignada a las prioridades del cliente.
+
+## Guías
+
+- [Qué es la coordinación BIM y cuándo conviene contratarla](https://arquiplaneta.com/que-es-la-coordinacion-bim.html)
+- [Qué incluye la documentación ejecutiva de arquitectura](https://arquiplaneta.com/que-incluye-la-documentacion-ejecutiva.html)
+
+## English
+
+- [Home (English)](https://arquiplaneta.com/en/): external technical team for architecture, engineering and construction; fixed-scope projects or hour bank.
+- [Architectural construction documents](https://arquiplaneta.com/en/construction-documents.html)
+- [BIM modeling: architecture, structures & MEP](https://arquiplaneta.com/en/bim-modeling.html)
+- [BIM coordination & clash detection](https://arquiplaneta.com/en/bim-coordination.html)
+- [Technical hour bank](https://arquiplaneta.com/en/hour-bank.html)
+- [Guide: what BIM coordination is and when to hire it](https://arquiplaneta.com/en/what-is-bim-coordination.html)
+- [Guide: what construction documents include](https://arquiplaneta.com/en/what-construction-documents-include.html)
+
+## Optional
+
+- [Inicio (español)](https://arquiplaneta.com/): presentación completa, ciclo del proyecto, proyectos seleccionados y preguntas frecuentes.
+- [Política de privacidad](https://arquiplaneta.com/privacidad.html)

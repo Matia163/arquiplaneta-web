@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://arquiplaneta.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://arquiplaneta.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,7 +26,7 @@
     <loc>https://arquiplaneta.com/documentacion-ejecutiva.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/documentacion-ejecutiva.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/construction-documents.html"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -24,7 +34,7 @@
     <loc>https://arquiplaneta.com/modelado-bim.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/modelado-bim.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/bim-modeling.html"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,7 +42,7 @@
     <loc>https://arquiplaneta.com/coordinacion-bim.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/coordinacion-bim.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/bim-coordination.html"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -40,7 +50,7 @@
     <loc>https://arquiplaneta.com/banco-de-horas.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://arquiplaneta.com/banco-de-horas.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/hour-bank.html"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

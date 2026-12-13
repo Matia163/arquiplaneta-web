@@ -17,7 +17,12 @@
   function store(lang) { try { localStorage.setItem(KEY, lang); } catch (e) { /* bloqueado: sin persistencia */ } }
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 
+  /* Cada home tiene su idioma fijo: / es español y /en/ es inglés (<html data-page-lang>).
+     El script del <head> redirige a la otra versión si llega ?lang=… o hay una elección guardada. */
+  var PAGE_LANG = document.documentElement.getAttribute("data-page-lang");
+
   function initialLang() {
+    if (PAGE_LANG && SUPPORTED.indexOf(PAGE_LANG) > -1) return PAGE_LANG;
     var q = new URLSearchParams(location.search).get("lang");
     if (q && SUPPORTED.indexOf(q) > -1) return q;
     var s = stored();
@@ -59,13 +64,23 @@
     document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
     });
-    document.querySelectorAll("[data-privacy-link]").forEach(function (a) { a.setAttribute("href", "privacidad.html?lang=" + lang); });
+    document.querySelectorAll("[data-privacy-link]").forEach(function (a) { a.setAttribute("href", "/privacidad.html?lang=" + lang); });
     window.ARQ_LANG = lang;
-    document.documentElement.classList.remove("i18n-wait");
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
 
-  function setLang(lang) { if (SUPPORTED.indexOf(lang) === -1) return; store(lang); apply(lang); }
+  function setLang(lang) {
+    if (SUPPORTED.indexOf(lang) === -1) return;
+    store(lang);
+    /* Si existe la versión de esta página en el otro idioma (<link rel="alternate" hreflang>), se navega a ella. */
+    var alt = lang !== PAGE_LANG && document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    if (alt) {
+      var u = new URL(alt.href, location.href), q = new URLSearchParams(location.search);
+      q.delete("lang"); u.search = q.toString(); u.hash = location.hash;
+      location.assign(u.pathname + u.search + u.hash); return;
+    }
+    apply(lang);
+  }
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-lang-btn]");

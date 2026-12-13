@@ -16,6 +16,13 @@
   status = 404
   force = true
 
+# Herramientas internas (generador de /en/index.html)
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Dominio anterior de Netlify → dominio definitivo (activar cuando arquiplaneta.com esté conectado)
 # [[redirects]]
 #   from = "https://arquiplaneta.netlify.app/*"

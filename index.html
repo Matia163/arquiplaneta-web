@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-page-lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,9 @@
   <meta name="description" data-i18n-attr="content:meta.description" content="Documentación ejecutiva, modelado BIM y coordinación de arquitectura, estructuras e instalaciones. Proyecto cerrado o banco de horas.">
   <!-- Search Console: pegar acá la metaetiqueta de verificación, p. ej. <meta name="google-site-verification" content="XXXX"> -->
   <link rel="canonical" href="https://arquiplaneta.com/">
+  <link rel="alternate" hreflang="es" href="https://arquiplaneta.com/">
+  <link rel="alternate" hreflang="en" href="https://arquiplaneta.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://arquiplaneta.com/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0D1F30">
   <meta property="og:type" content="website">
@@ -33,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css?v=20261213">
-  <link rel="stylesheet" href="css/styles.css?v=20261213c">
+  <link rel="stylesheet" href="css/styles.css?v=20261213d">
 
   <script type="application/ld+json">
   {
@@ -51,6 +54,14 @@
       "logo": "https://arquiplaneta.com/img/logo-arquiplaneta.png",
       "description": "Equipo técnico externo que provee documentación ejecutiva, modelado BIM y coordinación de arquitectura, estructuras e instalaciones para desarrolladoras, constructoras, estudios e ingenierías.",
       "email": "florenciachamorro@arquiplaneta.com",
+      "telephone": "+54 9 11 5410-2803",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "florenciachamorro@arquiplaneta.com",
+        "telephone": "+54 9 11 5410-2803",
+        "availableLanguage": ["es", "en"]
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Buenos Aires",
@@ -100,8 +111,11 @@
       ],
       "founder": {
         "@type": "Person",
+        "@id": "https://arquiplaneta.com/#founder",
         "name": "Florencia Chamorro",
-        "jobTitle": "BIM Manager"
+        "jobTitle": "BIM Manager",
+        "worksFor": { "@id": "https://arquiplaneta.com/#organization" },
+        "sameAs": ["https://www.linkedin.com/in/florencia-chamorro-arquiplaneta-arc"]
       },
       "sameAs": [
         "https://www.linkedin.com/in/florencia-chamorro-arquiplaneta-arc"
@@ -261,14 +275,22 @@
   <script>
     (function () {
       var d = document.documentElement; d.classList.add("js");
-      /* Si el visitante eligió inglés, ocultar hasta que i18n.js cambie los textos (evita ver el español un instante). */
-      var l = null;
-      try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("arq-lang"); } catch (e) {}
-      if (l === "en") { d.lang = "en"; d.classList.add("i18n-wait"); setTimeout(function () { d.classList.remove("i18n-wait"); }, 1500); }
+      /* Home en español (/) y en inglés (/en/): con ?lang=xx, o en / con inglés elegido antes, se pasa a la otra
+         versión conservando los demás parámetros y el #ancla. Los robots no guardan elección: ven cada página tal cual. */
+      try {
+        var page = d.getAttribute("data-page-lang"), q = new URLSearchParams(location.search);
+        var asked = q.get("lang");
+        if (asked === "en" || asked === "es") localStorage.setItem("arq-lang", asked); /* elección explícita: se recuerda */
+        var want = asked || (page === "es" ? localStorage.getItem("arq-lang") : null);
+        if ((want === "en" || want === "es") && want !== page) {
+          q.delete("lang"); var s = q.toString();
+          location.replace((want === "en" ? "/en/" : "/") + (s ? "?" + s : "") + location.hash);
+        }
+      } catch (e) {}
     })();
   </script>
-  <script src="js/i18n-strings.js?v=20261213b" defer></script>
-  <script src="js/i18n.js?v=20261213" defer></script>
+  <script src="js/i18n-strings.js?v=20261213d" defer></script>
+  <script src="js/i18n.js?v=20261213d" defer></script>
   <script src="js/main.js?v=20261213c" defer></script>
   <!-- GSAP 3.13.0 alojado en el propio sitio (antes jsDelivr): sin dependencia de terceros ni conexión extra -->
   <script src="js/vendor/gsap.min.js?v=3.13.0" defer></script>
@@ -611,7 +633,7 @@
             </button>
             <div class="svc__body" id="sv-2-body"><div class="svc__inner">
               <div class="svc__when"><h4 class="label" data-i18n="sv.when">Cuándo nos incorporamos</h4><p data-i18n="sv2.w">Cuando el proyecto está definido y hay que documentarlo para licitar, aprobar internamente o construir.</p></div>
-              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><ul class="dash dash--cols"><li data-i18n="sv2.i1">Documentación ejecutiva de arquitectura</li><li data-i18n="sv2.i2">Plantas, cortes, vistas y elevaciones</li><li data-i18n="sv2.i3">Plantas de replanteo</li><li data-i18n="sv2.i4">Planos de albañilería</li><li data-i18n="sv2.i5">Detalles constructivos</li><li data-i18n="sv2.i6">Detalles de escaleras y núcleos</li><li data-i18n="sv2.i7">Planillas de carpinterías</li><li data-i18n="sv2.i8">Planillas de locales y terminaciones</li><li data-i18n="sv2.i9">Planos de cielorrasos</li><li data-i18n="sv2.i10">Documentación de cubiertas</li><li data-i18n="sv2.i11">Cuadros de superficies</li><li data-i18n="sv2.i12">Coordinación entre planos generales y detalles</li><li data-i18n="sv2.i13">Actualización durante el desarrollo</li><li data-i18n="sv2.i14">Entregables organizados por etapas o hitos</li></ul></div>
+              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><ul class="dash dash--cols"><li data-i18n="sv2.i1">Documentación ejecutiva de arquitectura</li><li data-i18n="sv2.i2">Plantas, cortes, vistas y elevaciones</li><li data-i18n="sv2.i3">Plantas de replanteo</li><li data-i18n="sv2.i4">Planos de albañilería</li><li data-i18n="sv2.i5">Detalles constructivos</li><li data-i18n="sv2.i6">Detalles de escaleras y núcleos</li><li data-i18n="sv2.i7">Planillas de carpinterías</li><li data-i18n="sv2.i8">Planillas de locales y terminaciones</li><li data-i18n="sv2.i9">Planos de cielorrasos</li><li data-i18n="sv2.i10">Documentación de cubiertas</li><li data-i18n="sv2.i11">Cuadros de superficies</li><li data-i18n="sv2.i12">Coordinación entre planos generales y detalles</li><li data-i18n="sv2.i13">Actualización durante el desarrollo</li><li data-i18n="sv2.i14">Entregables organizados por etapas o hitos</li></ul><a class="link-arrow svc__feature" href="/documentacion-ejecutiva.html" data-i18n-attr="href:ft.h.docs"><span data-i18n="sv.page">Ver la página del servicio</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
             </div></div>
           </article>
           <article class="svc" id="sv-3">
@@ -628,7 +650,7 @@
             </button>
             <div class="svc__body" id="sv-3-body"><div class="svc__inner">
               <div class="svc__when"><h4 class="label" data-i18n="sv.when">Cuándo nos incorporamos</h4><p data-i18n="sv3.w">Cuando existe información de ingeniería que hay que representar, modelar y coordinar con la arquitectura.</p></div>
-              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><div class="disciplines"><div class="disc"><h5 data-i18n="sv3.d1.t">Estructuras</h5><ul class="dash" data-i18n-list="sv3.d1.i"><li>Modelado estructural</li><li>Documentación y representación de elementos estructurales</li><li>Coordinación con arquitectura e instalaciones</li><li>Pases y reservas según información de ingeniería</li></ul></div><div class="disc"><h5 data-i18n="sv3.d2.t">Sanitarias y pluviales</h5><ul class="dash" data-i18n-list="sv3.d2.i"><li>Documentación técnica</li><li>Modelado de redes</li><li>Recorridos, equipos y puntos de conexión</li><li>Coordinación con otras disciplinas</li></ul></div><div class="disc"><h5 data-i18n="sv3.d3.t">Eléctricas</h5><ul class="dash" data-i18n-list="sv3.d3.i"><li>Baja y media tensión, según alcance</li><li>Fuerza motriz</li><li>Iluminación</li><li>Canalizaciones y bandejas portacables</li><li>Corrientes débiles</li></ul></div><div class="disc"><h5 data-i18n="sv3.d4.t">Climatización y ventilación</h5><ul class="dash" data-i18n-list="sv3.d4.i"><li>Modelado y documentación HVAC</li><li>Recorridos de conductos</li><li>Coordinación de espacios técnicos y equipos</li></ul></div><div class="disc"><h5 data-i18n="sv3.d5.t">Protección contra incendios</h5><ul class="dash" data-i18n-list="sv3.d5.i"><li>Modelado y documentación de instalaciones contra incendio</li><li>Redes y equipos según la ingeniería de proyecto</li></ul></div><div class="disc"><h5 data-i18n="sv3.d6.t">Otras instalaciones</h5><ul class="dash" data-i18n-list="sv3.d6.i"><li>Gas y demás especialidades compatibles con el alcance contratado</li></ul></div></div><p class="svc__note svc__note--key" data-i18n-html="sv3.note"><strong>Modelado y documentación no es cálculo.</strong> Representamos y coordinamos la información de ingeniería que nos suministran. El cálculo, el proyecto profesional, las aprobaciones y la firma técnica quedan a cargo de los profesionales responsables de cada especialidad.</p></div>
+              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><div class="disciplines"><div class="disc"><h5 data-i18n="sv3.d1.t">Estructuras</h5><ul class="dash" data-i18n-list="sv3.d1.i"><li>Modelado estructural</li><li>Documentación y representación de elementos estructurales</li><li>Coordinación con arquitectura e instalaciones</li><li>Pases y reservas según información de ingeniería</li></ul></div><div class="disc"><h5 data-i18n="sv3.d2.t">Sanitarias y pluviales</h5><ul class="dash" data-i18n-list="sv3.d2.i"><li>Documentación técnica</li><li>Modelado de redes</li><li>Recorridos, equipos y puntos de conexión</li><li>Coordinación con otras disciplinas</li></ul></div><div class="disc"><h5 data-i18n="sv3.d3.t">Eléctricas</h5><ul class="dash" data-i18n-list="sv3.d3.i"><li>Baja y media tensión, según alcance</li><li>Fuerza motriz</li><li>Iluminación</li><li>Canalizaciones y bandejas portacables</li><li>Corrientes débiles</li></ul></div><div class="disc"><h5 data-i18n="sv3.d4.t">Climatización y ventilación</h5><ul class="dash" data-i18n-list="sv3.d4.i"><li>Modelado y documentación HVAC</li><li>Recorridos de conductos</li><li>Coordinación de espacios técnicos y equipos</li></ul></div><div class="disc"><h5 data-i18n="sv3.d5.t">Protección contra incendios</h5><ul class="dash" data-i18n-list="sv3.d5.i"><li>Modelado y documentación de instalaciones contra incendio</li><li>Redes y equipos según la ingeniería de proyecto</li></ul></div><div class="disc"><h5 data-i18n="sv3.d6.t">Otras instalaciones</h5><ul class="dash" data-i18n-list="sv3.d6.i"><li>Gas y demás especialidades compatibles con el alcance contratado</li></ul></div></div><p class="svc__note svc__note--key" data-i18n-html="sv3.note"><strong>Modelado y documentación no es cálculo.</strong> Representamos y coordinamos la información de ingeniería que nos suministran. El cálculo, el proyecto profesional, las aprobaciones y la firma técnica quedan a cargo de los profesionales responsables de cada especialidad.</p><a class="link-arrow svc__feature" href="/modelado-bim.html" data-i18n-attr="href:ft.h.model"><span data-i18n="sv.page">Ver la página del servicio</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
             </div></div>
           </article>
           <article class="svc" id="sv-4">
@@ -645,7 +667,7 @@
             </button>
             <div class="svc__body" id="sv-4-body"><div class="svc__inner">
               <div class="svc__when"><h4 class="label" data-i18n="sv.when">Cuándo nos incorporamos</h4><p data-i18n="sv4.w">En cualquier etapa: es un servicio transversal que acompaña al anteproyecto, al ejecutivo y a la obra.</p></div>
-              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><ul class="dash dash--cols"><li data-i18n="sv4.i1">Modelado BIM de arquitectura, estructura y MEP</li><li data-i18n="sv4.i2">Organización de modelos</li><li data-i18n="sv4.i3">Integración y revisión de modelos vinculados</li><li data-i18n="sv4.i4">Detección de interferencias</li><li data-i18n="sv4.i5">Reportes de incidencias</li><li data-i18n="sv4.i6">Seguimiento de observaciones</li><li data-i18n="sv4.i7">Revisión de coherencia entre disciplinas</li><li data-i18n="sv4.i8">Documentación a partir de modelos</li><li data-i18n="sv4.i9">Aplicación de estándares BIM acordados</li><li data-i18n="sv4.i10">Revit, Navisworks y Autodesk Construction Cloud, cuando corresponda</li></ul><a class="link-arrow svc__feature" href="#coordinacion-bim"><span data-i18n="sv4.feature">Ver cómo coordinamos</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+              <div class="svc__inc"><h4 class="label" data-i18n="sv.inc">Qué incluye</h4><ul class="dash dash--cols"><li data-i18n="sv4.i1">Modelado BIM de arquitectura, estructura y MEP</li><li data-i18n="sv4.i2">Organización de modelos</li><li data-i18n="sv4.i3">Integración y revisión de modelos vinculados</li><li data-i18n="sv4.i4">Detección de interferencias</li><li data-i18n="sv4.i5">Reportes de incidencias</li><li data-i18n="sv4.i6">Seguimiento de observaciones</li><li data-i18n="sv4.i7">Revisión de coherencia entre disciplinas</li><li data-i18n="sv4.i8">Documentación a partir de modelos</li><li data-i18n="sv4.i9">Aplicación de estándares BIM acordados</li><li data-i18n="sv4.i10">Revit, Navisworks y Autodesk Construction Cloud, cuando corresponda</li></ul><a class="link-arrow svc__feature" href="#coordinacion-bim"><span data-i18n="sv4.feature">Ver cómo coordinamos</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a><a class="link-arrow svc__feature" href="/coordinacion-bim.html" data-i18n-attr="href:ft.h.coord"><span data-i18n="sv.page">Ver la página del servicio</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
             </div></div>
           </article>
           <article class="svc" id="sv-5">
@@ -722,6 +744,7 @@
           <div class="btn-row" data-anim="fade-up">
             <a class="btn btn--primary" href="#contacto" data-intent="fixed" data-need="bim-coordinacion"><span data-i18n="bim.cta">Consultar por coordinación BIM</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
             <a class="link-arrow" href="#proyecto-03"><span data-i18n="bim.proof">Ver un informe de interferencias real</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a class="link-arrow" href="/que-es-la-coordinacion-bim.html" data-i18n-attr="href:ft.h.g1"><span data-i18n="bim.guide">Guía: qué es la coordinación BIM y cuándo conviene</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
           </div>
         </div>
         <figure class="bim__media" data-bim>
@@ -915,7 +938,10 @@
 
         <div class="hours__cta" data-anim="fade-up">
           <p class="h3" data-i18n="hb.cta.t">¿Tu equipo necesita capacidad recurrente?</p>
-          <a class="btn btn--primary btn--lg" href="#contacto" data-intent="hours"><span data-i18n="cta.hours">Consultar por un banco de horas</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <div class="btn-row hours__actions">
+            <a class="btn btn--primary btn--lg" href="#contacto" data-intent="hours"><span data-i18n="cta.hours">Consultar por un banco de horas</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a class="link-arrow" href="/banco-de-horas.html" data-i18n-attr="href:ft.h.hours"><span data-i18n="hb.page">Todo sobre el banco de horas</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          </div>
         </div>
       </div>
     </section>

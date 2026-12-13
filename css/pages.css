@@ -38,3 +38,8 @@
 .sp-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sp-lang{color:var(--c-cream-soft);font-size:.85rem;letter-spacing:.04em;border:1px solid var(--c-line-dark);padding:6px 12px}
 .sp-lang:hover,.sp-lang:focus-visible{color:var(--c-navy);background:var(--c-gold);border-color:var(--c-gold)}
+
+/* Definición al inicio de cada servicio (respuesta directa, citable por buscadores e IA) */
+.sp-defbox{margin-bottom:clamp(32px,4vw,56px)}
+.sp-def{max-width:68ch;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.6;padding-left:18px;border-left:3px solid var(--c-gold)}
+.sp-defbox .ar-meta{padding-left:21px}

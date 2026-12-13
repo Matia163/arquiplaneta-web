@@ -347,6 +347,8 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .svc__note { margin-top: var(--sp-5); font-size: var(--fs-small); color: var(--c-ink-soft); padding-left: var(--sp-4); border-left: 2px solid var(--c-gold); max-width: 70ch; }
 .svc__note--key { background: var(--c-white); padding: var(--sp-4) var(--sp-5); }
 .svc__feature { margin-top: var(--sp-5); }
+.svc__feature + .svc__feature { margin-left: var(--sp-6); } /* dos links seguidos (servicio 04) */
+.hours__actions { align-items: center; }
 .disciplines { display: grid; gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); }
 .disc { background: var(--c-cream); padding: var(--sp-5); transition: background .4s; }
 .disc:hover { background: var(--c-white); }
@@ -713,9 +715,6 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .link-arrow { min-height: 44px; }
 .site-footer ul a { padding: 10px 0; }
 .channels a { min-height: 56px; }
-
-/* Visitante en inglés: se oculta hasta que i18n.js aplica los textos (máx. 1,5 s, ver index.html) */
-.i18n-wait body { visibility: hidden; }
 
 /* ───────── Estados de animación (solo si GSAP cargó y no hay reduced-motion) ───────── */
 .js-anim [data-anim="fade-up"], .js-anim [data-anim="stagger"] > * { opacity: 0; }
