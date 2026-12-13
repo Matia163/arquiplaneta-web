@@ -711,6 +711,9 @@ section[id], article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8
 .site-footer ul a { padding: 10px 0; }
 .channels a { min-height: 56px; }
 
+/* Visitante en inglés: se oculta hasta que i18n.js aplica los textos (máx. 1,5 s, ver index.html) */
+.i18n-wait body { visibility: hidden; }
+
 /* ───────── Estados de animación (solo si GSAP cargó y no hay reduced-motion) ───────── */
 .js-anim [data-anim="fade-up"], .js-anim [data-anim="stagger"] > * { opacity: 0; }
 .js-anim.split-ok [data-anim="lines"]:not(.is-split) { opacity: 0; }

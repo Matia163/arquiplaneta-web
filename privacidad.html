@@ -27,9 +27,9 @@
   <script>
     (function () {
       var l = new URLSearchParams(location.search).get("lang");
-      /* sin ?lang: último idioma elegido en la web → idioma del navegador → español */
+      /* sin ?lang: último idioma elegido en la web → español (no se usa el idioma del navegador: ver js/i18n.js) */
       if (l !== "es" && l !== "en") { try { l = localStorage.getItem("arq-lang"); } catch (e) { l = null; } }
-      if (l !== "es" && l !== "en") { l = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"; }
+      if (l !== "es" && l !== "en") { l = "es"; }
       if (l === "es" || l === "en") { document.documentElement.setAttribute("data-only", l); document.documentElement.lang = l; }
     })();
   </script>

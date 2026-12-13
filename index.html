@@ -259,7 +259,15 @@
 }
   </script>
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      /* Si el visitante eligió inglés, ocultar hasta que i18n.js cambie los textos (evita ver el español un instante). */
+      var l = null;
+      try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("arq-lang"); } catch (e) {}
+      if (l === "en") { d.lang = "en"; d.classList.add("i18n-wait"); setTimeout(function () { d.classList.remove("i18n-wait"); }, 1500); }
+    })();
+  </script>
   <script src="js/i18n-strings.js?v=20261204b" defer></script>
   <script src="js/i18n.js?v=20261204b" defer></script>
   <script src="js/main.js?v=20261204b" defer></script>

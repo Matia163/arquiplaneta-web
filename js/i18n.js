@@ -22,8 +22,10 @@
     if (q && SUPPORTED.indexOf(q) > -1) return q;
     var s = stored();
     if (s && SUPPORTED.indexOf(s) > -1) return s;
-    var nav = (navigator.language || "").slice(0, 2);
-    return SUPPORTED.indexOf(nav) > -1 ? nav : DEFAULT;
+    /* Sin elección explícita: español. No se usa navigator.language porque el robot de Google
+       renderiza con el navegador en inglés y la home (canonical, og:locale, JSON-LD en español)
+       quedaría indexada en inglés. */
+    return DEFAULT;
   }
 
   function t(lang, key) {
@@ -59,6 +61,7 @@
     });
     document.querySelectorAll("[data-privacy-link]").forEach(function (a) { a.setAttribute("href", "privacidad.html?lang=" + lang); });
     window.ARQ_LANG = lang;
+    document.documentElement.classList.remove("i18n-wait");
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
 
