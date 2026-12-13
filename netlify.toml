@@ -9,6 +9,13 @@
   status = 301
   force = true
 
+# Notas internas del repositorio: se publican con la carpeta, pero no deben poder leerse
+[[redirects]]
+  from = "/LEEME-mejoras.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Dominio anterior de Netlify → dominio definitivo (activar cuando arquiplaneta.com esté conectado)
 # [[redirects]]
 #   from = "https://arquiplaneta.netlify.app/*"
