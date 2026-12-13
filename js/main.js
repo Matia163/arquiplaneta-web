@@ -200,6 +200,16 @@
     if (need && sel && sel.querySelector('option[value="' + need + '"]')) sel.value = need;
   });
 
+  /* Lo mismo al llegar desde las páginas de servicio: /?modalidad=banco-de-horas&necesidad=bim-coordinacion#consulta */
+  if (form) {
+    var qs = new URLSearchParams(location.search);
+    var qMode = qs.get("modalidad"), qNeed = qs.get("necesidad");
+    var qRadio = qMode && Array.prototype.filter.call(form.querySelectorAll('input[name="modalidad"]'), function (r) { return r.value === qMode; })[0];
+    if (qRadio) qRadio.checked = true;
+    var qSel = form.querySelector('select[name="necesidad"]');
+    if (qNeed && qSel && Array.prototype.some.call(qSel.options, function (o) { return o.value === qNeed; })) qSel.value = qNeed;
+  }
+
   /* ─── Visor de imágenes de proyectos (documentos técnicos completos) ─── */
   var viewer = document.getElementById("viewer");
   document.addEventListener("click", function (e) {

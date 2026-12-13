@@ -1,0 +1,35 @@
+/* Arquiplaneta — estilos compartidos de las páginas de servicio y guías (antes repetidos en cada <style>). */
+.sp-head{background:var(--c-navy);padding:18px 0;border-bottom:1px solid var(--c-line-dark)}
+.sp-head .container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sp-head .lg{background:var(--c-cream);padding:12px 18px 8px;display:inline-block}
+.sp-head img{width:130px;height:auto;display:block}
+.sp-head a.back{color:var(--c-cream-soft);font-size:.9rem}
+.sp-hero{padding-block:clamp(56px,8vw,112px)}
+.sp-hero .h1{max-width:22ch;margin-block:14px 20px}
+.sp-hero .lead{max-width:62ch}
+.sp-hero .btn-row{margin-top:28px}
+.sp-sec{padding-block:clamp(44px,6vw,80px)}
+.sp-grid{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sp-sec h2{margin-bottom:14px;font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem)}
+.sp-list{display:grid;gap:10px;margin-top:8px}
+.sp-list li{padding-left:1.2em;position:relative}
+.sp-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c-gold)}
+.sp-note{margin-top:28px;font-size:.88rem;opacity:.85;max-width:70ch}
+.sp-faq details{border-top:1px solid var(--c-line);padding:16px 0}
+.sp-faq summary{cursor:pointer;font-weight:600}
+.sp-faq p{margin-top:10px;max-width:70ch}
+.sp-rel{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sp-rel a{border:1px solid currentColor;padding:10px 16px;font-size:.92rem}
+.sp-foot{background:var(--c-navy);color:var(--c-cream-soft);padding-block:36px;font-size:.9rem}
+.sp-foot a{color:var(--c-gold-light)}
+.sp-foot .container{display:flex;gap:18px 32px;flex-wrap:wrap;justify-content:space-between}
+
+/* Guías (artículos) */
+.ar-body{max-width:70ch}
+.ar-body h2{margin-top:40px}
+.ar-body h2:first-child{margin-top:0}
+.ar-body p{margin-top:12px}
+.ar-body ol.sp-list{counter-reset:s}
+.ar-body ol.sp-list li{counter-increment:s;padding-left:1.8em}
+.ar-body ol.sp-list li::before{content:counter(s);background:none;width:auto;height:auto;top:0;color:var(--c-gold);font-weight:600;border-radius:0}
+.ar-meta{margin-top:18px;font-size:.88rem;opacity:.8}
