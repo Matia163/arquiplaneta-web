@@ -31,7 +31,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css?v=20261204b">
   <link rel="stylesheet" href="css/styles.css?v=20261204b">
@@ -271,9 +270,10 @@
   <script src="js/i18n-strings.js?v=20261204b" defer></script>
   <script src="js/i18n.js?v=20261204b" defer></script>
   <script src="js/main.js?v=20261204b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <!-- GSAP 3.13.0 alojado en el propio sitio (antes jsDelivr): sin dependencia de terceros ni conexión extra -->
+  <script src="js/vendor/gsap.min.js?v=3.13.0" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.13.0" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.13.0" defer></script>
   <script src="js/animations.js?v=20261204b" defer></script>
 </head>
 <body>
@@ -332,8 +332,9 @@
       <!-- Portada aprobada (opción B): plano real de instalaciones; las cañerías vectorizadas se trazan al cargar -->
       <div class="hplan" data-hplan>
         <div class="hplan__frame" data-parallax="0.04" role="img" data-i18n-attr="aria-label:a11y.hero" aria-label="Plano real de instalaciones cloacales y pluviales con los recorridos de cañerías destacados en dorado">
-          <img class="hplan__base" src="img/hero-plano-base.webp" width="2400" height="1842" alt="" fetchpriority="high" decoding="async">
-          <img class="hplan__tub" src="img/hero-plano-tuberias.webp" width="2400" height="1842" alt="" decoding="async">
+          <!-- En pantallas < 1024 px el plano se ve atenuado y enmascarado: alcanza la versión de 1200 px (≈ 87 KB vs 312 KB) -->
+          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-base-1200.webp"><img class="hplan__base" src="img/hero-plano-base.webp" width="2400" height="1842" alt="" fetchpriority="high"></picture>
+          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-tuberias-1200.webp"><img class="hplan__tub" src="img/hero-plano-tuberias.webp" width="2400" height="1842" alt="" decoding="async"></picture>
           <svg class="hplan__svg" viewBox="0 0 2400 1842" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path class="p-b" data-d="14" d="M1377.2 530.1 L1425.4 530.8 L1428.5 528.3 L1432.9 528.3 L1435.4 530.8 L1822.3 530.8"/>
 <path class="p-b" data-d="63" d="M1376.6 378.8 L1377.2 530.1"/>

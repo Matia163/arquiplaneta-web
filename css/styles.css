@@ -202,7 +202,7 @@ section[id], article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8
           mask-image: linear-gradient(90deg, transparent 26%, rgba(0,0,0,.3) 44%, #000 64%); }
 .hplan::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 65% at 72% 50%, transparent 40%, rgba(13,31,48,.6) 100%); }
 .hplan__frame { position: absolute; top: -18%; right: max(-11%, calc(50vw - 1100px)); height: 136%; aspect-ratio: 2400 / 1842; }
-.hplan__frame > img, .hplan__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hplan__frame img, .hplan__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hplan__base { opacity: .95; }
 .hplan__svg { opacity: 0; overflow: visible; } /* solo se ve durante el trazado */
 .hplan__svg path { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }

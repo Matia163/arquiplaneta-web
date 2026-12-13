@@ -19,7 +19,12 @@
   var mm = gsap.matchMedia();
   var splits = [];
   var textCtx = null;
-  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  /* Los títulos se dividen en líneas cuando cargan las fuentes; si tardan más de 1,2 s se sigue igual
+     para no dejar los títulos ocultos (en CSS están en opacity 0 hasta dividirse). */
+  var fontsReady = Promise.race([
+    document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+    new Promise(function (r) { setTimeout(r, 1200); })
+  ]);
 
   function $$(sel, ctx) { return gsap.utils.toArray(sel, ctx); }
 
@@ -76,7 +81,8 @@
       var base = hp.querySelector(".hplan__base"), tub = hp.querySelector(".hplan__tub"), svg = hp.querySelector(".hplan__svg");
       var pipes = svg ? $$("path", svg) : [];
       var htl = gsap.timeline({ delay: 0.2 });
-      htl.fromTo(base, { opacity: 0, scale: 1.06 }, { opacity: 0.95, scale: 1, transformOrigin: "70% 45%", duration: 2.6, ease: "power2.out" }, 0);
+      /* arranca visible (opacity .45, no 0): una imagen en opacity 0 no cuenta como pintada y retrasa el LCP */
+      htl.fromTo(base, { opacity: 0.45, scale: 1.06 }, { opacity: 0.95, scale: 1, transformOrigin: "70% 45%", duration: 2.6, ease: "power2.out" }, 0);
       if (svg && pipes.length) {
         gsap.set(svg, { opacity: 1 });
         gsap.set(tub, { opacity: 0 });
