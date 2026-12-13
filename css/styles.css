@@ -118,10 +118,10 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .header__actions { display: flex; align-items: center; gap: var(--sp-4); }
 .header__cta { display: none; white-space: nowrap; }
 .lang-switch { display: flex; border: 1px solid var(--c-line-dark); border-radius: var(--radius); }
-.lang-switch button { background: none; border: 0; padding: 8px 10px; min-width: 44px; min-height: 40px; cursor: pointer;
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; min-width: 44px; min-height: 40px; text-decoration: none;
   font-family: var(--f-mono, monospace); font-size: .75rem; letter-spacing: .08em; color: var(--c-cream-soft); transition: color .2s, background .2s; }
-.lang-switch button[aria-pressed="true"] { color: var(--c-navy); background: var(--c-gold); }
-.lang-switch button:hover:not([aria-pressed="true"]) { color: var(--c-cream); }
+.lang-switch a[aria-current] { color: var(--c-navy); background: var(--c-gold); }
+.lang-switch a:hover:not([aria-current]) { color: var(--c-cream); }
 .menu-toggle { width: 48px; height: 44px; display: grid; place-content: center; gap: 7px; background: none; border: 1px solid var(--c-line-dark); border-radius: var(--radius); cursor: pointer; }
 .menu-toggle span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .4s var(--ease-out); }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.25px) rotate(45deg); }
@@ -144,7 +144,7 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .menu-overlay ul a { display: block; padding: 8px 0; font-size: clamp(1.75rem, 7vw, 2.75rem); font-weight: 600; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--c-line-dark); }
 .menu-overlay ul a:hover { color: var(--c-gold); }
 .menu__foot { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; }
-.lang-switch--lg button { padding: 10px 16px; font-size: .8rem; }
+.lang-switch--lg a { padding: 10px 16px; font-size: .8rem; }
 
 /* ───────── Hero ───────── */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;

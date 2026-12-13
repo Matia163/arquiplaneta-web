@@ -37,4 +37,4 @@ Datos clave:
 ## Optional
 
 - [Inicio (español)](https://arquiplaneta.com/): presentación completa, ciclo del proyecto, proyectos seleccionados y preguntas frecuentes.
-- [Política de privacidad](https://arquiplaneta.com/privacidad.html)
+- [Política de privacidad](https://arquiplaneta.com/privacidad.html) · [Privacy policy (English)](https://arquiplaneta.com/en/privacy.html)

@@ -39,8 +39,10 @@ $$("[data-form-lang]").forEach(el => el.setAttribute("value", "en"));
 $$("[data-i18n-attr]").forEach(el => el.getAttribute("data-i18n-attr").split(";").forEach(pair => {
   const p = pair.split(":"); if (p.length === 2) el.setAttribute(p[0].trim(), t(p[1].trim()));
 }));
-$$("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === "en")));
-$$("[data-privacy-link]").forEach(a => a.setAttribute("href", "/privacidad.html?lang=en"));
+$$("[data-lang-btn]").forEach(b => {
+  if (b.getAttribute("data-lang-btn") === "en") b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+});
+$$("[data-privacy-link]").forEach(a => a.setAttribute("href", "/en/privacy.html"));
 
 /* ── 2. <head>: URL propia, Open Graph y redes en inglés ── */
 const meta = (sel, attr, val) => { const el = d.querySelector(sel); if (!el) throw new Error("falta " + sel); el.setAttribute(attr, val); };

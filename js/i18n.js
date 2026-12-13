@@ -63,9 +63,9 @@
       });
     });
     document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
+      if (b.getAttribute("data-lang-btn") === lang) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    document.querySelectorAll("[data-privacy-link]").forEach(function (a) { a.setAttribute("href", "/privacidad.html?lang=" + lang); });
+    document.querySelectorAll("[data-privacy-link]").forEach(function (a) { a.setAttribute("href", lang === "en" ? "/en/privacy.html" : "/privacidad.html"); });
     window.ARQ_LANG = lang;
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
@@ -84,8 +84,12 @@
   }
 
   document.addEventListener("click", function (e) {
+    /* El selector son enlaces reales (/ y /en/) para que los buscadores los sigan; con clic normal
+       se intercepta para conservar la sección (#hash) y los parámetros, o traducir en el lugar en file:///. */
     var b = e.target.closest("[data-lang-btn]");
-    if (b) setLang(b.getAttribute("data-lang-btn"));
+    if (!b || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setLang(b.getAttribute("data-lang-btn"));
   });
 
   window.ARQ_I18N = { set: setLang, t: function (k) { return t(window.ARQ_LANG || DEFAULT, k); } };
