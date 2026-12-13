@@ -285,14 +285,8 @@
       var d = document.documentElement; d.classList.add("js");
       /* Home en español (/) y en inglés (/en/): con ?lang=xx, o en / con inglés elegido antes, se pasa a la otra
          versión conservando los demás parámetros y el #ancla. Los robots no guardan elección: ven cada página tal cual. */
-      /* Abierta como archivo (file:///), "/" es la raíz del disco: no se redirige y el idioma cambia en la misma página.
-         Si se abre en/index.html como archivo, se pasa a index.html en inglés (mismo #ancla), que sí funciona local. */
-      if (location.protocol === "file:") {
-        if (d.getAttribute("data-page-lang") === "en") {
-          try { localStorage.setItem("arq-lang", "en"); } catch (e) {}
-          location.replace("../index.html" + location.hash);
-        }
-      } else try {
+      /* Abierta como archivo (file:///), "/" es la raíz del disco: no se redirige y el idioma cambia en la misma página. */
+      if (location.protocol !== "file:") try {
         var page = d.getAttribute("data-page-lang"), q = new URLSearchParams(location.search);
         var asked = q.get("lang");
         if (asked === "en" || asked === "es") localStorage.setItem("arq-lang", asked); /* elección explícita: se recuerda */
