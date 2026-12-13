@@ -1,0 +1,40 @@
+# Arquiplaneta — sitio estático, sin build. Publicar esta carpeta tal cual.
+[build]
+  publish = "."
+
+# www → dominio raíz
+[[redirects]]
+  from = "https://www.arquiplaneta.com/*"
+  to = "https://arquiplaneta.com/:splat"
+  status = 301
+  force = true
+
+# Dominio anterior de Netlify → dominio definitivo (activar cuando arquiplaneta.com esté conectado)
+# [[redirects]]
+#   from = "https://arquiplaneta.netlify.app/*"
+#   to = "https://arquiplaneta.com/:splat"
+#   status = 301
+#   force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

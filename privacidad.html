@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidad · Privacy Policy — Arquiplaneta</title>
+  <link rel="canonical" href="https://arquiplaneta.com/privacidad.html">
+  <meta name="description" content="Política de privacidad y tratamiento de datos personales de Arquiplaneta.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=20261204b">
+  <link rel="stylesheet" href="css/styles.css?v=20261204b">
+  <style>
+    .thanks { min-height: 100svh; display: grid; align-content: center; gap: 40px; padding-block: 64px; }
+    .thanks__logo { justify-self: start; background: var(--c-cream); padding: 16px 22px 12px; }
+    .thanks__logo img { width: 160px; height: auto; }
+    .thanks .h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem); max-width: 20ch; }
+    .thanks a:not(.btn):not(.thanks__logo) { color: var(--c-gold); }
+    /* Sin JS se ven ambos idiomas; con ?lang=xx solo el elegido */
+    html[data-only="es"] div[lang="en"], html[data-only="en"] div[lang="es"] { display: none; }
+    .legal { max-width: 70ch; display: grid; gap: 16px; } .legal h2 { font-size: 1.15rem; margin-top: 16px; } .legal a { color: var(--c-gold); } .legal li { margin-left: 1.2em; list-style: disc; }
+  </style>
+  <script>
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      /* sin ?lang: último idioma elegido en la web → idioma del navegador → español */
+      if (l !== "es" && l !== "en") { try { l = localStorage.getItem("arq-lang"); } catch (e) { l = null; } }
+      if (l !== "es" && l !== "en") { l = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"; }
+      if (l === "es" || l === "en") { document.documentElement.setAttribute("data-only", l); document.documentElement.lang = l; }
+    })();
+  </script>
+</head>
+<body class="section--navy">
+  <main class="container thanks">
+    <a class="thanks__logo" href="index.html"><img src="img/logo-arquiplaneta.png" width="229" height="165" alt="Arquiplaneta"></a>
+    <div lang="es" class="legal">
+      <p class="eyebrow eyebrow--light">Última actualización: diciembre de 2026</p>
+      <h1 class="h1">Política de Privacidad</h1>
+      <p><strong>Responsable:</strong> Florencia Chamorro (Arquiplaneta), Buenos Aires, Argentina. Contacto: <a href="mailto:florenciachamorro@arquiplaneta.com">florenciachamorro@arquiplaneta.com</a>.</p>
+      <h2>Qué datos recopilamos</h2>
+      <p>Los que completás en el formulario de consulta: nombre, empresa, correo, tipo de necesidad, modalidad de contratación y descripción del proyecto. También registramos de qué canal llegaste (parámetros UTM y página de origen) y el idioma elegido.</p>
+      <h2>Para qué los usamos</h2>
+      <ul><li>Responder tu consulta y elaborar propuestas.</li><li>Si marcaste la casilla opcional, enviarte novedades y propuestas por email. Podés retirar el consentimiento en cualquier momento.</li><li>Entender qué canales funcionan, de forma agregada.</li></ul>
+      <h2>Con quién se comparten</h2>
+      <p>No vendemos tus datos. Se almacenan en herramientas que usamos para operar (alojamiento y formularios, planilla de contactos y correo), que actúan como proveedores y pueden estar fuera de Argentina.</p>
+      <h2>Tus derechos</h2>
+      <p>Podés acceder, rectificar o suprimir tus datos escribiendo al correo de contacto. Conservamos los datos mientras dure la relación comercial o hasta que pidas su baja. La Agencia de Acceso a la Información Pública, como órgano de control de la Ley 25.326, tiene la atribución de atender denuncias y reclamos por incumplimientos.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="index.html?lang=es">Volver al inicio</a></div>
+    </div>
+    <div lang="en" class="legal">
+      <p class="eyebrow eyebrow--light">Last updated: December 2026</p>
+      <h2 class="h1">Privacy Policy</h2>
+      <p><strong>Controller:</strong> Florencia Chamorro (Arquiplaneta), Buenos Aires, Argentina. Contact: <a href="mailto:florenciachamorro@arquiplaneta.com">florenciachamorro@arquiplaneta.com</a>.</p>
+      <h2>Data we collect</h2>
+      <p>What you enter in the enquiry form: name, company, email, type of need, engagement model and project description. We also record which channel you came from (UTM parameters and referring page) and your chosen language.</p>
+      <h2>How we use it</h2>
+      <ul><li>To reply to your enquiry and prepare proposals.</li><li>If you tick the optional box, to send you news and proposals by email. You can withdraw consent at any time.</li><li>To understand which channels work, in aggregate.</li></ul>
+      <h2>Who it is shared with</h2>
+      <p>We do not sell your data. It is stored in tools we use to operate (hosting and forms, contact spreadsheet and email), which act as processors and may be located outside Argentina.</p>
+      <h2>Your rights</h2>
+      <p>You may access, correct or delete your data by writing to the contact email. We keep data while the business relationship lasts or until you ask us to delete it. Argentina's Agency for Access to Public Information (AAIP) is the supervisory authority under Law 25.326.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="index.html?lang=en">Back to home</a></div>
+    </div>
+  </main>
+</body>
+</html>

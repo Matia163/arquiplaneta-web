@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta recibida · Enquiry received — Arquiplaneta</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Confirmación de consulta recibida por Arquiplaneta.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261204b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261204b">
+  <style>
+    .thanks { min-height: 100svh; display: grid; align-content: center; gap: 40px; padding-block: 64px; }
+    .thanks__logo { justify-self: start; background: var(--c-cream); padding: 16px 22px 12px; }
+    .thanks__logo img { width: 160px; height: auto; }
+    .thanks .h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem); max-width: 20ch; }
+    .thanks a:not(.btn):not(.thanks__logo) { color: var(--c-gold); }
+    /* Sin JS se ven ambos idiomas; con ?lang=xx solo el elegido */
+    html[data-only="es"] div[lang="en"], html[data-only="en"] div[lang="es"] { display: none; }
+  </style>
+  <script>
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      /* sin ?lang: último idioma elegido en la web → idioma del navegador → español */
+      if (l !== "es" && l !== "en") { try { l = localStorage.getItem("arq-lang"); } catch (e) { l = null; } }
+      if (l !== "es" && l !== "en") { l = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"; }
+      if (l === "es" || l === "en") { document.documentElement.setAttribute("data-only", l); document.documentElement.lang = l; }
+    })();
+  </script>
+</head>
+<body class="section--navy">
+  <main class="container thanks">
+    <a class="thanks__logo" href="/"><img src="/img/logo-arquiplaneta.png" width="229" height="165" alt="Arquiplaneta"></a>
+    <div lang="es">
+      <p class="eyebrow eyebrow--light">Consulta recibida</p>
+      <h1 class="h1">Gracias. <span class="serif accent">Recibimos tu consulta.</span></h1>
+      <p class="lead" style="margin-top:24px">Te vamos a responder a la brevedad. Si es urgente, escribinos a <a href="mailto:florenciachamorro@arquiplaneta.com">florenciachamorro@arquiplaneta.com</a>.</p>
+      <div class="btn-row" style="margin-top:36px"><a class="btn btn--primary" href="/?lang=es">Volver al inicio</a></div>
+    </div>
+    <div lang="en">
+      <p class="eyebrow eyebrow--light">Enquiry received</p>
+      <h2 class="h1">Thank you. <span class="serif accent">We've received your enquiry.</span></h2>
+      <p class="lead" style="margin-top:24px">We'll get back to you shortly. If it's urgent, write to <a href="mailto:florenciachamorro@arquiplaneta.com">florenciachamorro@arquiplaneta.com</a>.</p>
+      <div class="btn-row" style="margin-top:36px"><a class="btn btn--primary" href="/?lang=en">Back to home</a></div>
+    </div>
+  </main>
+</body>
+</html>
