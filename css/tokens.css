@@ -1,4 +1,13 @@
 /* Arquiplaneta — design tokens. Fuente de verdad del sistema de diseño. */
+
+/* Fuentes alojadas en el sitio (antes Google Fonts, que bloqueaba el primer pintado).
+   Solo el juego latino: cubre español, inglés, ™ y comillas tipográficas. Licencia SIL OFL 1.1 (fonts/LICENCIAS.txt). */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/montserrat-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-garamond-500-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/jetbrains-mono-500-latin.woff2") format("woff2"); }
 :root {
   /* Color — identidad */
   --c-blue: #16324F;

@@ -685,7 +685,7 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .site-footer ul a { display: inline-block; padding: 6px 0; text-decoration: none; color: var(--c-cream-soft); transition: color .3s; }
 .site-footer ul a:hover { color: var(--c-gold); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-4); padding-block: var(--sp-5) var(--sp-6); border-top: 1px solid var(--c-line-dark); font-size: var(--fs-small); color: var(--c-cream-soft); }
-.footer__arc { font-family: var(--f-mono, monospace); color: var(--c-gold); opacity: .7; font-size: .72rem; }
+.footer__arc { font-family: var(--f-mono, monospace); color: var(--c-gold); font-size: .72rem; } /* sin opacidad: 5:1 sobre azul noche (AA) */
 @media (min-width: 900px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr; } }
 
 /* ───────── Ajustes de densidad en celulares (menos altura, misma jerarquía) ───────── */

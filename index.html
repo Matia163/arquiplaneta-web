@@ -32,11 +32,10 @@
   <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20261213">
-  <link rel="stylesheet" href="css/styles.css?v=20261213f">
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-500-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=20261215">
+  <link rel="stylesheet" href="css/styles.css?v=20261215">
 
   <script type="application/ld+json">
   {
@@ -305,7 +304,7 @@
   <!-- ═══ HEADER ═══ -->
   <header class="site-header">
     <div class="container header__inner">
-      <a class="logo" href="#inicio" data-i18n-attr="aria-label:a11y.home" aria-label="Arquiplaneta, ir al inicio"><span class="logo__badge"><picture><source type="image/webp" srcset="img/logo-simbolo.webp"><img src="img/logo-simbolo.png" width="136" height="130" alt=""></picture></span><span class="logo__word" aria-hidden="true"><em>ARQ</em>UIPLANETA</span></a>
+      <a class="logo" href="#inicio" data-i18n-attr="aria-label:a11y.home" aria-label="Arquiplaneta, ir al inicio"><span class="logo__badge"><picture><source type="image/webp" srcset="img/logo-simbolo-72.webp"><img src="img/logo-simbolo.png" width="72" height="69" alt=""></picture></span><span class="logo__word" aria-hidden="true"><em>ARQ</em>UIPLANETA</span></a>
       <nav class="nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Navegación principal">
         <ul>
           <li><a href="#ciclo" data-i18n="nav.cycle">Ciclo del proyecto</a></li>
@@ -356,8 +355,8 @@
       <div class="hplan" data-hplan>
         <div class="hplan__frame" data-parallax="0.04" role="img" data-i18n-attr="aria-label:a11y.hero" aria-label="Plano real de instalaciones cloacales y pluviales con los recorridos de cañerías destacados en dorado">
           <!-- En pantallas < 1024 px el plano se ve atenuado y enmascarado: alcanza la versión de 1200 px (≈ 87 KB vs 312 KB) -->
-          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-base-1200.webp"><img class="hplan__base" src="img/hero-plano-base.webp" width="2400" height="1842" alt="" fetchpriority="high"></picture>
-          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-tuberias-1200.webp"><img class="hplan__tub" src="img/hero-plano-tuberias.webp" width="2400" height="1842" alt="" decoding="async"></picture>
+          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-base-1200.webp"><img class="hplan__base" src="img/hero-plano-base.webp" srcset="img/hero-plano-base-1800.webp 1800w, img/hero-plano-base.webp 2400w" sizes="180vh" width="2400" height="1842" alt="" fetchpriority="high"></picture>
+          <picture><source media="(max-width: 1023px)" srcset="img/hero-plano-tuberias-1200.webp"><img class="hplan__tub" src="img/hero-plano-tuberias.webp" srcset="img/hero-plano-tuberias-1800.webp 1800w, img/hero-plano-tuberias.webp 2400w" sizes="180vh" width="2400" height="1842" alt="" decoding="async"></picture>
           <svg class="hplan__svg" viewBox="0 0 2400 1842" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path class="p-b" data-d="14" d="M1377.2 530.1 L1425.4 530.8 L1428.5 528.3 L1432.9 528.3 L1435.4 530.8 L1822.3 530.8"/>
 <path class="p-b" data-d="63" d="M1376.6 378.8 L1377.2 530.1"/>
@@ -516,7 +515,7 @@
             </div>
           </div>
           <div class="cycle__panels">
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-1" aria-labelledby="cy-tab-1" tabindex="0">
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-1" aria-labelledby="cy-tab-1" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">01</span><h3 class="h3" data-i18n="cy.s1.t">Anteproyecto</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s1.n"><li>Ordenar croquis y antecedentes</li><li>Evaluar alternativas de implantación</li><li>Tener superficies preliminares para decidir</li></ul></div>
@@ -525,8 +524,8 @@
                   <a href="#sv-1" class="cycle__svclink"><span class="cycle__svcn">01</span><span data-i18n="sv1.t">Estudios preliminares y anteproyecto</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s1.x">La base documental y el modelo inicial se convierten en el punto de partida del proyecto ejecutivo.</span></p><button type="button" class="link-arrow" data-cycle-go="2"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-2" aria-labelledby="cy-tab-2" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-2" aria-labelledby="cy-tab-2" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">02</span><h3 class="h3" data-i18n="cy.s2.t">Proyecto ejecutivo</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s2.n"><li>Documentar con plazos ajustados</li><li>Completar detalles y planillas</li><li>Mantener coherencia entre generales y detalles</li></ul></div>
@@ -535,8 +534,8 @@
                   <a href="#sv-2" class="cycle__svclink"><span class="cycle__svcn">02</span><span data-i18n="sv2.t">Desarrollo de proyecto y documentación ejecutiva</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s2.x">Con la arquitectura definida, se integran la estructura y las instalaciones.</span></p><button type="button" class="link-arrow" data-cycle-go="3"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-3" aria-labelledby="cy-tab-3" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-3" aria-labelledby="cy-tab-3" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">03</span><h3 class="h3" data-i18n="cy.s3.t">Estructuras e instalaciones</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s3.n"><li>Representar estructura y redes según la ingeniería</li><li>Definir pases y reservas</li><li>Documentar cada especialidad</li></ul></div>
@@ -545,8 +544,8 @@
                   <a href="#sv-3" class="cycle__svclink"><span class="cycle__svcn">03</span><span data-i18n="sv3.t">Estructuras e instalaciones MEP</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s3.x">Las disciplinas modeladas se cruzan para detectar conflictos antes de llegar a obra.</span></p><button type="button" class="link-arrow" data-cycle-go="4"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-4" aria-labelledby="cy-tab-4" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-4" aria-labelledby="cy-tab-4" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">04</span><h3 class="h3" data-i18n="cy.s4.t">Coordinación BIM</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s4.n"><li>Detectar interferencias antes de obra</li><li>Ordenar observaciones entre consultores</li><li>Sostener modelos consistentes</li></ul></div>
@@ -555,8 +554,8 @@
                   <a href="#sv-4" class="cycle__svclink"><span class="cycle__svcn">04</span><span data-i18n="sv4.t">Modelado BIM y coordinación interdisciplinaria</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s4.x">Con modelos coordinados, las cantidades que se extraen son más confiables.</span></p><button type="button" class="link-arrow" data-cycle-go="5"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-5" aria-labelledby="cy-tab-5" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-5" aria-labelledby="cy-tab-5" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">05</span><h3 class="h3" data-i18n="cy.s5.t">Cómputos y presupuestación</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s5.n"><li>Contar con cantidades para analizar y presupuestar</li><li>Actualizar planillas</li><li>Organizar la información para licitar</li></ul></div>
@@ -565,8 +564,8 @@
                   <a href="#sv-5" class="cycle__svclink"><span class="cycle__svcn">05</span><span data-i18n="sv5.t">Cómputos y documentación de apoyo</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s5.x">Cuando empieza la obra, la documentación necesita seguir viva.</span></p><button type="button" class="link-arrow" data-cycle-go="6"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-6" aria-labelledby="cy-tab-6" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-6" aria-labelledby="cy-tab-6" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">06</span><h3 class="h3" data-i18n="cy.s6.t">Soporte durante obra</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s6.n"><li>Incorporar cambios aprobados</li><li>Actualizar detalles</li><li>Mantener el historial de revisiones</li></ul></div>
@@ -575,8 +574,8 @@
                   <a href="#sv-6" class="cycle__svclink"><span class="cycle__svcn">06</span><span data-i18n="sv6.t">Soporte técnico documental durante obra</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s6.x">Todo lo actualizado durante la obra alimenta la documentación final.</span></p><button type="button" class="link-arrow" data-cycle-go="7"><span data-i18n="cy.nextbtn">Etapa siguiente</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-            </article>
-            <article class="cycle__panel" role="tabpanel" id="cy-panel-7" aria-labelledby="cy-tab-7" tabindex="0">
+            </div>
+            <div class="cycle__panel" role="tabpanel" id="cy-panel-7" aria-labelledby="cy-tab-7" tabindex="0">
               <div class="cycle__ph"><span class="cycle__big" aria-hidden="true">07</span><h3 class="h3" data-i18n="cy.s7.t">Conforme a obra</h3></div>
               <div class="cycle__cols">
                 <div><h4 class="label" data-i18n="cy.need">Necesidades habituales</h4><ul class="dash" data-i18n-list="cy.s7.n"><li>Documentar lo efectivamente ejecutado</li><li>Entregar archivos ordenados</li><li>Actualizar instalaciones</li></ul></div>
@@ -585,7 +584,7 @@
                   <a href="#sv-7" class="cycle__svclink"><span class="cycle__svcn">07</span><span data-i18n="sv7.t">Planos y modelos conforme a obra</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
               </div>
               <div class="cycle__next"><p><span class="label" data-i18n="cy.next">Cómo continúa</span> <span data-i18n="cy.s7.x">Y el próximo proyecto empieza con un equipo que ya conoce tus estándares.</span></p><a class="link-arrow" href="#contacto" data-intent="project"><span data-i18n="cta.project">Presentanos tu proyecto</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
-            </article>
+            </div>
           </div>
         </div>
         <p class="scope-note" data-i18n="cy.note">Las prestaciones se realizan dentro del alcance técnico contratado y de las competencias profesionales correspondientes.</p>

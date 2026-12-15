@@ -1,0 +1,6 @@
+Fuentes alojadas en este sitio (descargadas de Google Fonts, subconjunto latino, formato WOFF2).
+Las tres se distribuyen bajo la SIL Open Font License 1.1: https://openfontlicense.org
+
+- montserrat-latin.woff2 — Montserrat (variable, pesos 400–700). Copyright The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat).
+- cormorant-garamond-500-italic-latin.woff2 — Cormorant Garamond Medium Italic. Copyright The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant).
+- jetbrains-mono-500-latin.woff2 — JetBrains Mono Medium. Copyright The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono).

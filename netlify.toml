@@ -43,6 +43,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Fuentes: el nombre del archivo no cambia; si se reemplaza una fuente, usar un nombre nuevo
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/css/*"
   [headers.values]
