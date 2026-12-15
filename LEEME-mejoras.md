@@ -29,7 +29,7 @@ Las subpáginas enlazan a `/?modalidad=…&necesidad=…#consulta`, que preselec
 1. (Hecho 15/12/2026) Netlify vinculado al repositorio, que es público porque el plan gratis solo publica repos privados de un único colaborador. Cada push a `main` se publica solo.
 2. Confirmar que el formulario aparece en Netlify Forms y conectarlo con Make/Zapier → Google Sheet.
 3. Search Console: metaetiqueta de verificación agregada en el `<head>` de `index.html` (15/12/2026); no borrarla. Falta reenviar el sitemap y pedir indexación de `/en/`.
-4. Bing Webmaster Tools: importar el sitio desde Search Console.
+4. Bing Webmaster Tools: metaetiqueta `msvalidate.01` agregada en `index.html` (15/12/2026); no borrarla. Enviar el sitemap también en Bing.
 5. Redirección de `*.netlify.app` al dominio: está comentada en `netlify.toml`; activarla cuando el dominio esté confirmado.
 6. Revisar los textos en inglés.
 7. (Hecho 15/12/2026) Fuentes alojadas en `fonts/`, con reservas ajustadas en `css/tokens.css` para que el texto no salte. Si se cambia una fuente, volver a medir esos valores.
