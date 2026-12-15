@@ -8,6 +8,17 @@
   src: url("../fonts/cormorant-garamond-500-italic-latin.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap;
   src: url("../fonts/jetbrains-mono-500-latin.woff2") format("woff2"); }
+
+/* Reservas ajustadas: mientras llega la fuente web se usa una del sistema escalada a sus medidas,
+   así el texto no salta al cambiar (CLS). Medidas tomadas en el navegador con texto del sitio. */
+@font-face { font-family: "Montserrat Fallback"; font-weight: 400 500; src: local("Arial"), local("ArialMT");
+  size-adjust: 111.57%; ascent-override: 86.76%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Montserrat Fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 107.74%; ascent-override: 89.84%; descent-override: 23.3%; line-gap-override: 0%; }
+@font-face { font-family: "Cormorant Fallback"; font-style: italic; font-weight: 400 700; src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 78.09%; ascent-override: 118.33%; descent-override: 36.75%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; font-weight: 400 700; src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 99.98%; ascent-override: 102.02%; descent-override: 30%; line-gap-override: 0%; }
 :root {
   /* Color — identidad */
   --c-blue: #16324F;
@@ -27,9 +38,9 @@
   --c-cream-soft: rgba(243, 239, 229, .78);
 
   /* Tipografía */
-  --f-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-serif: "Cormorant Garamond", Georgia, serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; /* etiquetas técnicas (heredado de la web anterior) */
+  --f-sans: "Montserrat", "Montserrat Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --f-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "Cascadia Mono", Consolas, monospace; /* etiquetas técnicas (heredado de la web anterior) */
 
   --fs-display: clamp(3rem, 1.6rem + 6vw, 7rem);
   --fs-h1: clamp(2.5rem, 1.5rem + 4.3vw, 5.25rem);
