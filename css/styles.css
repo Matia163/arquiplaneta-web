@@ -268,7 +268,10 @@ article[id], form[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .cycle__track { display: none; position: absolute; left: 0; right: 0; top: 23px; height: 1px; background: var(--c-line-dark); transform-origin: left; }
 @media (min-width: 1024px) { .cycle__track { display: block; } }
 .cycle__progress { position: absolute; inset: 0; background: var(--c-gold); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .8s var(--ease-out); }
-.cycle__tabs { display: grid; grid-template-columns: repeat(7, minmax(108px, 1fr)); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.cycle__tabs { display: grid; grid-template-columns: repeat(7, minmax(108px, 1fr)); gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 4px;
+  /* El rombo activo (rotado, agrandado y con contorno) sobresale ~10px a la izquierda y overflow-x lo recortaba:
+     margen interno que lo contiene, compensado con margen negativo para que nada cambie de lugar. */
+  padding-left: 12px; margin-left: -12px; scroll-padding-left: 12px; }
 .cycle__tabs::-webkit-scrollbar { display: none; }
 .cycle__node { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 4px 8px 0; text-align: left;
   background: none; border: 0; cursor: pointer; color: var(--c-cream-soft); scroll-snap-align: start; min-height: 44px; }
